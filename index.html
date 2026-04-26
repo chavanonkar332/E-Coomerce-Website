@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onkar E-Com | Premium Shopping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>OMECOMx</span>
+            </a>
+
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search products...">
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active" onclick="showSection('home')" data-section="home">Home</a></li>
+                <li><a href="#" onclick="showSection('shop')" data-section="shop">Shop</a></li>
+                <li><a href="#" onclick="showSection('orders')" data-section="orders">Orders</a></li>
+                <li class="nav-icon">
+                    <a href="#" onclick="showSection('wishlist')" data-section="wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlist-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-icon">
+                    <a href="#" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-icon" id="auth-nav">
+                    <a href="#" onclick="openAuthModal()">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </li>
+                <li class="nav-icon hidden" id="profile-nav">
+                    <a href="#" onclick="logout()" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#" onclick="showSection('home'); toggleMobileMenu()">Home</a>
+        <a href="#" onclick="showSection('shop'); toggleMobileMenu()">Shop</a>
+        <a href="#" onclick="showSection('orders'); toggleMobileMenu()">Orders</a>
+        <a href="#" onclick="showSection('wishlist'); toggleMobileMenu()">Wishlist</a>
+        <a href="#" onclick="toggleCart(); toggleMobileMenu()">Cart</a>
+        <a href="#" onclick="openAuthModal(); toggleMobileMenu()" id="mobile-auth">Login / Signup</a>
+        <a href="#" onclick="logout(); toggleMobileMenu()" class="hidden" id="mobile-logout">Logout</a>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home / Hero Section -->
+        <section id="home-section" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Discover Premium <span>Shopping</span></h1>
+                    <p class="hero-subtitle">Explore our curated collection of top-quality products at unbeatable prices.</p>
+                    <button class="hero-btn" onclick="showSection('shop')">Shop Now <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=600&fit=crop" alt="Shopping" class="hero-img">
+                </div>
+            </div>
+
+            <!-- Featured Categories -->
+            <div class="categories">
+                <h2 class="section-title">Shop by Category</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="filterByCategory('Fashion')" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=600&fit=crop');">
+                        <div class="category-overlay"></div>
+                        <i class="fas fa-tshirt"></i>
+                        <span>Fashion</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Fashion')" style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=300&fit=crop');">
+                        <div class="category-overlay"></div>
+                        <i class="fas fa-tshirt"></i>
+                        <span>Fashion</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Home')" style="background-image: url('https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&h=300&fit=crop');">
+                        <div class="category-overlay"></div>
+                        <i class="fas fa-couch"></i>
+                        <span>Home</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Sports')" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&h=300&fit=crop');">
+                        <div class="category-overlay"></div>
+                        <i class="fas fa-futbol"></i>
+                        <span>Sports</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section id="shop-section" class="section">
+            <div class="shop-header">
+                <h2 class="section-title">All Products</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="filterByCategory('All')">All</button>
+                        <button class="filter-btn" onclick="filterByCategory('Electronics')">Electronics</button>
+                        <button class="filter-btn" onclick="filterByCategory('Fashion')">Fashion</button>
+                        <button class="filter-btn" onclick="filterByCategory('Home')">Home</button>
+                        <button class="filter-btn" onclick="filterByCategory('Sports')">Sports</button>
+                    </div>
+                    <div class="price-filter">
+                        <label>Max Price: ₹<span id="price-value">50000</span></label>
+                        <input type="range" id="price-range" min="0" max="50000" value="50000" oninput="filterByPrice(this.value)">
+                    </div>
+                </div>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products injected here -->
+            </div>
+            <div class="empty-state hidden" id="no-products">
+                <i class="fas fa-search"></i>
+                <p>No products found matching your criteria.</p>
+            </div>
+        </section>
+
+        <!-- Wishlist Section -->
+        <section id="wishlist-section" class="section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> My Wishlist</h2>
+            <div class="products-grid" id="wishlist-grid">
+                <!-- Wishlist items injected here -->
+            </div>
+            <div class="empty-state" id="empty-wishlist">
+                <i class="fas fa-heart-broken"></i>
+                <p>Your wishlist is empty.</p>
+                <button class="btn-secondary" onclick="showSection('shop')">Browse Products</button>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders-section" class="section">
+            <h2 class="section-title"><i class="fas fa-box"></i> My Orders</h2>
+            <div class="orders-list" id="orders-list">
+                <!-- Orders injected here -->
+            </div>
+            <div class="empty-state" id="empty-orders">
+                <i class="fas fa-box-open"></i>
+                <p>No orders yet.</p>
+                <button class="btn-secondary" onclick="showSection('shop')">Start Shopping</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="product-modal-overlay" onclick="closeProductModal()"></div>
+    <div class="modal product-modal" id="product-modal">
+        <button class="close-btn" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+        <div class="product-detail" id="product-detail">
+            <!-- Product detail injected here -->
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal-overlay" onclick="closeAuthModal()"></div>
+    <div class="modal auth-modal" id="auth-modal">
+        <button class="close-btn" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+            <button class="auth-tab" onclick="switchAuthTab('signup')">Signup</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <h3>Welcome Back</h3>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <form id="signup-form" class="hidden" onsubmit="handleSignup(event)">
+            <h3>Create Account</h3>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signup-email" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signup-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary">Signup</button>
+        </form>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal-overlay" onclick="closeCheckout()"></div>
+    <div class="modal checkout-modal" id="checkout-modal">
+        <button class="close-btn" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+        <h3><i class="fas fa-credit-card"></i> Checkout</h3>
+        <div class="checkout-summary" id="checkout-summary">
+            <!-- Summary injected here -->
+        </div>
+        <div class="payment-methods">
+            <h4>Select Payment Method</h4>
+            <label class="payment-option">
+                <input type="radio" name="payment" value="upi" checked>
+                <div class="payment-card">
+                    <i class="fas fa-qrcode"></i>
+                    <div>
+                        <span>UPI / QR Code</span>
+                        <small>Scan & Pay</small>
+                    </div>
+                </div>
+            </label>
+            <div class="qr-code" id="qr-section">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=onkar@upi&pn=OnkarECom&am=0" alt="UPI QR Code" id="qr-image">
+                <p>Scan with any UPI app</p>
+            </div>
+            <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <div class="payment-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <span>Cash on Delivery</span>
+                        <small>Pay when you receive</small>
+                    </div>
+                </div>
+            </label>
+        </div>
+        <div class="checkout-address">
+            <h4>Delivery Address</h4>
+            <textarea id="delivery-address" placeholder="Enter your full address..." required></textarea>
+        </div>
+        <button class="btn-primary place-order-btn" onclick="placeOrder()">
+            <i class="fas fa-check-circle"></i> Place Order
+        </button>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal-overlay" id="confirmation-modal-overlay"></div>
+    <div class="modal confirmation-modal" id="confirmation-modal">
+        <div class="confirmation-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Order Placed Successfully!</h3>
+            <p>Thank you for shopping with us.</p>
+            <div class="order-details" id="confirmation-details"></div>
+            <button class="btn-primary" onclick="closeConfirmation(); showSection('orders')">View Orders</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo" onclick="showSection('home')">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Onkar</span>
+                </a>
+                <p>Premium shopping experience with curated products just for you.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('shop')">Shop</a>
+                <a href="#" onclick="showSection('orders')">Orders</a>
+                <a href="#" onclick="showSection('wishlist')">Wishlist</a>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Service</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Onkar E-Com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
